@@ -1,0 +1,83 @@
+#ifndef TEHMAIN
+#define TEHMAIN
+
+#define elif else if
+
+using uint8 = unsigned char;
+using uint16 = unsigned short;
+using uint32 = unsigned int;
+using uint64 = unsigned long long;
+
+using int8 = signed char;
+using int16 = signed short;
+using int32 = signed int;
+using int64 = signed long long;
+
+template<typename T>
+struct pair {
+    T first;
+    T second;
+    pair(const T& f, const T& s) : first(f), second(s) {}
+};
+
+namespace teh {
+    enum class color : uint8 {
+        black = 0x00,
+        blue = 0x01,
+        green = 0x02,
+        cyan = 0x03,
+        red = 0x04,
+        magenta = 0x05,
+        brown = 0x06,
+        light_gray = 0x07,
+        dark_gray = 0x08,
+        light_blue = 0x09,
+        light_green = 0x0A,
+        light_cyan = 0x0B,
+        light_red = 0x0C,
+        light_magenta = 0x0D,
+        yellow = 0x0E,
+        white = 0x0F,
+        current = 0xFF
+    };
+}
+
+namespace cpu {
+    inline void outb(uint16 port, uint8 adat) {
+        asm volatile("outb %0, %1" : : "a"(adat), "Nd"(port) : "memory");
+    }
+    inline uint8 inb(uint16 port) {
+        uint8 adat;
+        asm volatile("inb %1, %0" : "=a"(adat) : "Nd"(port) : "memory");
+        return adat;
+    }
+
+    inline void outw(uint16 port, uint16 adat) {
+        asm volatile("outw %0, %1" : : "a"(adat), "Nd"(port) : "memory");
+    }
+    inline uint16 inw(uint16 port) {
+        uint16 adat;
+        asm volatile("inw %1, %0" : "=a"(adat) : "Nd"(port) : "memory");
+        return adat;
+    }
+
+    inline void outd(uint16 port, uint32 adat) {
+        asm volatile("outl %0, %1" : : "a"(adat), "Nd"(port) : "memory");
+    }
+    inline uint32 ind(uint16 port) {
+        uint32 adat;
+        asm volatile("inl %1, %0" : "=a"(adat) : "Nd"(port) : "memory");
+        return adat;
+    }
+}
+
+namespace teh {
+    void wait(uint32 ms);
+}
+void timer_init();
+
+uint32 strlen(const char* str);
+char* trim_string(char* str);
+bool strcmp(const char* a, const char* b, bool size_eq = true);
+
+#endif

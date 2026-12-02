@@ -1,0 +1,9 @@
+objs/
+myos.iso
+
+qemu.log
+
+.vscode/
+
+flash.sh
+dreams.txt

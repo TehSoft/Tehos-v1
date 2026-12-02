@@ -1,0 +1,56 @@
+#ifndef TEHIO
+#define TEHIO
+#include <tehmain>
+
+namespace teh {
+    struct theme {
+        color foreground;
+        color background;
+    };
+    inline volatile char* video_memory = (volatile char*)0xB8000;
+        uint8 make_attribute(theme colors);
+struct screen_state {
+    char video[80 * 25 * 2];
+    int cursor_x;
+    int cursor_y;
+    uint32 pending_scrolls;
+    int scroll_top;
+    int scroll_bottom;
+    theme active_theme;
+};
+    void cursor_refresh();
+    void set_cursor(int nx, int ny);
+    void clear(color c = color::current);
+    void endl();
+    void settheme(theme colors);
+    void set_scroll_region(int top, int bottom);
+    void save_screen(screen_state& state);
+    void restore_screen(const screen_state& state);
+
+    void backspace(bool move_cursor = true);
+    void print(char character, theme colors = { color::current, color::current });
+    void print(const char* text, theme colors = { color::current, color::current });
+    void char_fill(char character, theme colors = { color::current, color::current });
+    void print(int64 number, theme colors = { color::current, color::current });
+    char get_from_screen(int x, int y);
+    void screen_init();
+    char scancode_to_ascii(unsigned char scancode);
+    char karakter_olvas();
+    void input(char(&txt)[128]);
+
+    class tehout {
+    public:
+        tehout& operator<<(theme colors) {
+            settheme(colors);
+            return *this;
+        }
+        template<typename T>
+        tehout& operator<<(T coutable) {
+            print(coutable);
+            return *this;
+        }
+    };
+    inline tehout cout;
+}
+
+#endif
